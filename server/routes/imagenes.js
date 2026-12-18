@@ -14,15 +14,15 @@ app.get('/imagen/:tipo/:img', verificaTokenUrl, async (req, res) => {
     const pathImg = path.resolve(uploadsDir, tipo, img);
 
     if (!pathImg.startsWith(uploadsDir + path.sep)) {
-        return res.sendFile(path.resolve(__dirname, '../assets/no-image.jpg'));
+        return res.sendFile(path.resolve(__dirname, '../assets/no-image.jpg'), { dotfiles: 'allow' });
     }
 
     try {
         if(await fs.stat(pathImg)) {
-            return res.sendFile(pathImg);
+            return res.sendFile(pathImg, { dotfiles: 'allow' });
         }
     } catch(err) {
-        return res.sendFile(path.resolve(__dirname, '../assets/no-image.jpg'));
+        return res.sendFile(path.resolve(__dirname, '../assets/no-image.jpg'), { dotfiles: 'allow' });
     }
 
 });

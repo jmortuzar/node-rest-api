@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "tap",
+  "tap": {
+    "testFiles": ["test/**/*.test.js"]
+  },
+  "mutate": [
+    "server/routes/**/*.js",
+    "server/middlewares/**/*.js",
+    "server/models/**/*.js"
+  ],
+  "reporters": ["progress", "clear-text", "html", "json"],
+  "thresholds": {
+    "high": 85,
+    "low": 70,
+    "break": 0
+  },
+  "concurrency": 4,
+  "incremental": true
+}

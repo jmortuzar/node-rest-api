@@ -8,6 +8,8 @@ const Producto = require('../models/producto');
 const app = express();
 app.disable('x-powered-by');
 
+const uploadsDir = path.resolve(__dirname, '../../uploads');
+
 // File Upload
 app.use(fileUpload({ useTempFiles: true }));
 
@@ -55,7 +57,7 @@ app.put('/upload/:tipo/:id', async (req, res) => {
     const nombreArchivo = `${ id }-${ Date.now() }.${ extension }`;
 
     try {
-        await archivo.mv(`uploads/${ tipo }/${ nombreArchivo }`);
+        await archivo.mv(path.resolve(uploadsDir, tipo, nombreArchivo));
     } catch (err) {
         return res.status(500).json({
             ok: false,

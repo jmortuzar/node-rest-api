@@ -49,7 +49,19 @@ npm run dev
 npm test
 ```
 
-Levanta una instancia de MongoDB en memoria, inicia la app y recorre el flujo completo: login, creación de usuario, categorías, productos, búsqueda, subida de imagen y borrado lógico.
+Levanta una instancia de MongoDB en memoria, inicia la app y recorre el flujo completo: login, creación de usuario, categorías, productos, búsqueda, subida de imagen, borrado lógico y casos de error.
+
+### Mutation testing
+
+```bash
+npm run test:mutation
+```
+
+Usa [StrykerJS](https://stryker-mutator.io/) con el runner TAP de `node --test` para mutar las rutas, middlewares y modelos (`server/routes`, `server/middlewares`, `server/models`).
+
+- `scripts/with-memory-mongo.js` levanta **un solo** MongoDB en memoria para toda la corrida y lo comparte con cada ejecución de tests (cada ejecución usa una base aislada por nombre).
+- El reporte HTML queda en `reports/mutation/mutation.html` y el JSON en `reports/mutation/mutation.json` (ignorados por git).
+- La opción `incremental` está activa: si no se borra `reports/stryker-incremental.json`, las siguientes corridas reutilizan resultados.
 
 ## Endpoints
 
